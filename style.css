@@ -83,7 +83,16 @@ h1 span+span{margin-top:.1em}
   scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;
 }
 .slides::-webkit-scrollbar{display:none}
-.slides li{flex:0 0 100%;min-width:0;scroll-snap-align:center}
+.slides li{position:relative;flex:0 0 100%;min-width:0;scroll-snap-align:center}
+.slides img{filter:sepia(.22) saturate(.92) contrast(.94) brightness(1.04)}
+/* printed-on-parchment look: warm tint, paper grain and a soft dark edge over every photo */
+.slides li::after{
+  content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(255,236,180,0) 52%,rgba(168,118,30,.38) 100%),
+    linear-gradient(rgba(246,214,140,.34),rgba(246,214,140,.34)),
+    url(assets/img/parchment.jpg) 0 0/300px;
+}
 .slides img{display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:60% 50%}
 .slides li:nth-child(2) img{object-position:50% 42%}
 .slides li:nth-child(3) img{object-position:40% 25%}
