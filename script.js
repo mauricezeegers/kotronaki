@@ -49,7 +49,7 @@
     if (reduce || timer) return;
     timer = setInterval(function () {
       if (!paused && !document.hidden) go((current + 1) % count, false);
-    }, 4500);
+    }, 9000);
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
 
