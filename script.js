@@ -3,8 +3,8 @@
   'use strict';
   var T = {
     nl: {
-      title: 'Kotronaki | Extra vergine olijfolie van onze familiegaard',
-      desc: 'Kotronaki: extra vergine, koud geëxtraheerde olijfolie uit de olijfgaard van familie Antoniou in Messinia. € 12 voor een fles van 500 ml, € 10 voor navullen. Alleen afhalen.',
+      title: 'Kotronaki | Olijfolie van de eerste persing uit onze familiegaard',
+      desc: 'Kotronaki: olijfolie van de eerste persing, koud geëxtraheerd, uit de olijfgaard van familie Antoniou in Messinia. € 12 voor een fles van 500 ml, € 10 voor navullen. Alleen afhalen.',
       langLabel: 'Taal',
       h1a: 'Elke olijfgaard heeft een verhaal.',
       h1b: 'Het onze begint bij Kotronaki, het kleine steentje.',
@@ -17,14 +17,14 @@
       alt2: 'Het houten afhaalkioskje met het Kotronaki-bord naast een honingbord',
       alt3: 'Een man voert olijftakken in een groene oogstmachine tussen de olijfbomen',
       pickup: 'Afhalen', direction: 'Route', newTab: 'opent in een nieuw tabblad',
-      variety: 'Koroneiki olijven | Extra vergine | Koud geëxtraheerd',
+      variety: 'Koroneiki olijven | Eerste persing | Koud geëxtraheerd',
       producer: 'Geproduceerd en gebotteld door: Familie Antoniou · Sidirokastro, 23200, Messinia',
       origin: 'Product van Griekenland',
       waText: 'Hallo, ik heb een vraag over de Kotronaki-olijfolie.'
     },
     de: {
-      title: 'Kotronaki | Natives Olivenöl extra aus unserem Familienhain',
-      desc: 'Kotronaki: natives Olivenöl extra, kalt extrahiert, aus dem Olivenhain der Familie Antoniou in Messinia. 12 € für die 500-ml-Flasche, 10 € zum Nachfüllen. Nur Abholung.',
+      title: 'Kotronaki | Olivenöl aus der ersten Pressung unseres Familienhains',
+      desc: 'Kotronaki: Olivenöl aus der ersten Pressung, kalt extrahiert, aus dem Olivenhain der Familie Antoniou in Messinia. 12 € für die 500-ml-Flasche, 10 € zum Nachfüllen. Nur Abholung.',
       langLabel: 'Sprache',
       h1a: 'Jeder Olivenhain hat eine Geschichte.',
       h1b: 'Unsere beginnt bei Kotronaki, dem kleinen Stein.',
@@ -37,14 +37,14 @@
       alt2: 'Der hölzerne Abholkiosk mit dem Kotronaki-Schild neben einem Honigschild',
       alt3: 'Ein Mann steckt Olivenzweige in eine grüne Erntemaschine zwischen den Olivenbäumen',
       pickup: 'Abholung', direction: 'Route', newTab: 'öffnet in einem neuen Tab',
-      variety: 'Koroneiki-Oliven | Nativ extra | Kalt extrahiert',
+      variety: 'Koroneiki-Oliven | Erste Pressung | Kalt extrahiert',
       producer: 'Hergestellt und abgefüllt von: Familie Antoniou · Sidirokastro, 23200, Messinia',
       origin: 'Produkt aus Griechenland',
       waText: 'Hallo, ich habe eine Frage zum Kotronaki-Olivenöl.'
     },
     en: {
-      title: 'Kotronaki | Extra virgin olive oil from our family grove',
-      desc: 'Kotronaki: extra virgin, cold extracted olive oil from the Antoniou family olive grove in Messinia. € 12 for a 500 ml bottle, € 10 for a refill. Pickup only.',
+      title: 'Kotronaki | First pressing olive oil from our family grove',
+      desc: 'Kotronaki: first pressing, cold extracted olive oil from the Antoniou family olive grove in Messinia. € 12 for a 500 ml bottle, € 10 for a refill. Pickup only.',
       langLabel: 'Language',
       h1a: 'Every olive grove has a story.',
       h1b: 'Ours begins at Kotronaki, the little stone.',
@@ -57,7 +57,7 @@
       alt2: 'The wooden pickup kiosk with the Kotronaki sign next to a honey sign',
       alt3: 'A man feeding olive branches into a green harvesting machine between the olive trees',
       pickup: 'Pickup', direction: 'Direction', newTab: 'opens in a new tab',
-      variety: 'Koroneiki olives | Extra virgin | Cold extracted',
+      variety: 'Koroneiki olives | First pressing | Cold extracted',
       producer: 'Produced and bottled by: The Antoniou Family · Sidirokastro, 23200, Messinia',
       origin: 'Product of Greece',
       waText: 'Hello, I have a question about the Kotronaki olive oil.'
