@@ -65,6 +65,16 @@ h1 span+span{margin-top:.1em}
   font-size:clamp(19px,5cqw,26px);line-height:1.42;text-wrap:pretty;
 }
 
+/* ---- language switch: small and quiet, top right ---- */
+.langs{position:absolute;top:14px;right:18px;z-index:2;display:flex;align-items:center}
+.langs button{
+  min-width:32px;min-height:32px;padding:0 4px;border:0;background:none;cursor:pointer;
+  font:500 13px/1 'EB Garamond',Georgia,serif;letter-spacing:.1em;color:var(--gold-deep);opacity:.65;
+}
+.langs button+button::before{content:"";display:inline-block;width:1px;height:11px;background:var(--gold);opacity:.6;margin-right:8px;vertical-align:-1px}
+.langs button:hover{opacity:1}
+.langs button[aria-pressed="true"]{opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
 /* ---- tree, prices, photo ---- */
 .showcase{
   display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-items:center;
@@ -155,11 +165,13 @@ h1 span+span{margin-top:.1em}
 /* ---- wide screens: the layout of the printed folder ---- */
 @container folder (min-width:760px){
   .sheet{padding:3.6cqw 4cqw 3.4cqw}
+  .langs{top:2.2cqw;right:3cqw}
+  .langs button{font-size:1.25cqw;min-width:0;padding:0 .5cqw}
   .branch.tl{left:1.6cqw;top:1.6cqw;width:31.5cqw}
   .branch.bl{width:17cqw}
   .branch.br{width:17cqw}
-  .intro{margin-left:21cqw;margin-right:0}
-  h1{font-size:3.55cqw;line-height:1.22}
+  .intro{margin-left:22.5cqw;margin-right:0}
+  h1{font-size:3.2cqw;line-height:1.24}
   .rule{margin:1.5cqw auto;gap:1.2cqw;max-width:76%}
   .rule img{width:3.9cqw}
   .story{max-width:none;font-size:2.35cqw;line-height:1.4}

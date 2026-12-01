@@ -1,8 +1,111 @@
-// Photo carousel: native scroll-snap, plus auto-advance, dots and a caption per photo.
+// Language switch (Dutch is the default) and photo carousel.
 (function () {
   'use strict';
+  var T = {
+    nl: {
+      title: 'Kotronaki | Extra vergine olijfolie van onze familiegaard',
+      desc: 'Kotronaki: extra vergine, koud geëxtraheerde olijfolie uit de olijfgaard van familie Antoniou in Messinia. € 12 voor een fles van 500 ml, € 10 voor navullen. Alleen afhalen.',
+      langLabel: 'Taal',
+      h1a: 'Elke olijfgaard heeft een verhaal.',
+      h1b: 'Het onze begint bij Kotronaki, het kleine steentje.',
+      story: 'Genoemd naar een van de olijfgaarden van onze familie op de Peloponnesos, weerspiegelt Kotronaki het land waar we van houden: rotsachtige Griekse grond, eeuwenoude olijfbomen en een familietraditie die op deze bijzondere plek geworteld is.',
+      altTree: 'Tekening van een oude olijfboom voor een stenen huisje, met cipressen en bergen',
+      unitBottle: '500 ml fles', unitRefill: 'Navullen',
+      carousel: 'Foto’s', slides: 'Foto’s van Kotronaki', dots: 'Kies een foto', photoOf: 'Foto {n} van {m}',
+      cap1: 'Kotronaki olijfboomgaard', cap2: 'Afhalen bij het kioskje', cap3: 'De olijvenoogst',
+      alt1: 'Twee mannen tussen de olijfbomen in de olijfgaard Kotronaki, met uitzicht over groene heuvels naar de zee',
+      alt2: 'Het houten afhaalkioskje met het Kotronaki-bord naast een honingbord',
+      alt3: 'Een man voert olijftakken in een groene oogstmachine tussen de olijfbomen',
+      pickup: 'Afhalen', direction: 'Route', newTab: 'opent in een nieuw tabblad',
+      variety: 'Koroneiki olijven | Extra vergine | Koud geëxtraheerd',
+      producer: 'Geproduceerd en gebotteld door: Familie Antoniou · Sidirokastro, 23200, Griekenland',
+      origin: 'Product van Messinia',
+      waText: 'Hallo, ik heb een vraag over de Kotronaki-olijfolie.'
+    },
+    de: {
+      title: 'Kotronaki | Natives Olivenöl extra aus unserem Familienhain',
+      desc: 'Kotronaki: natives Olivenöl extra, kalt extrahiert, aus dem Olivenhain der Familie Antoniou in Messinia. 12 € für die 500-ml-Flasche, 10 € zum Nachfüllen. Nur Abholung.',
+      langLabel: 'Sprache',
+      h1a: 'Jeder Olivenhain hat eine Geschichte.',
+      h1b: 'Unsere beginnt bei Kotronaki, dem kleinen Stein.',
+      story: 'Benannt nach einem der Olivenhaine unserer Familie auf dem Peloponnes, spiegelt Kotronaki das Land wider, das wir lieben: felsigen griechischen Boden, uralte Olivenbäume und eine Familientradition, die an diesem besonderen Ort verwurzelt ist.',
+      altTree: 'Zeichnung eines alten Olivenbaums vor einem Steinhaus, mit Zypressen und Bergen',
+      unitBottle: '500 ml Flasche', unitRefill: 'Nachfüllen',
+      carousel: 'Fotos', slides: 'Fotos von Kotronaki', dots: 'Foto wählen', photoOf: 'Foto {n} von {m}',
+      cap1: 'Olivenhain Kotronaki', cap2: 'Abholung am Kiosk', cap3: 'Die Olivenernte',
+      alt1: 'Zwei Männer zwischen den Olivenbäumen im Olivenhain Kotronaki, mit Blick über grüne Hügel zum Meer',
+      alt2: 'Der hölzerne Abholkiosk mit dem Kotronaki-Schild neben einem Honigschild',
+      alt3: 'Ein Mann steckt Olivenzweige in eine grüne Erntemaschine zwischen den Olivenbäumen',
+      pickup: 'Abholung', direction: 'Route', newTab: 'öffnet in einem neuen Tab',
+      variety: 'Koroneiki-Oliven | Nativ extra | Kalt extrahiert',
+      producer: 'Hergestellt und abgefüllt von: Familie Antoniou · Sidirokastro, 23200, Griechenland',
+      origin: 'Produkt aus Messinia',
+      waText: 'Hallo, ich habe eine Frage zum Kotronaki-Olivenöl.'
+    },
+    en: {
+      title: 'Kotronaki | Extra virgin olive oil from our family grove',
+      desc: 'Kotronaki: extra virgin, cold extracted olive oil from the Antoniou family olive grove in Messinia. € 12 for a 500 ml bottle, € 10 for a refill. Pickup only.',
+      langLabel: 'Language',
+      h1a: 'Every olive grove has a story.',
+      h1b: 'Ours begins at Kotronaki, the little stone.',
+      story: 'Named after one of our family’s olive groves in the Peloponnese, Kotronaki reflects the land we cherish: rocky Greek soil, enduring olive trees and a family tradition rooted in this special place.',
+      altTree: 'Drawing of an old olive tree in front of a stone house, cypresses and mountains',
+      unitBottle: '500 ml bottle', unitRefill: 'Refill',
+      carousel: 'Photos', slides: 'Photos of Kotronaki', dots: 'Choose a photo', photoOf: 'Photo {n} of {m}',
+      cap1: 'Kotronaki olive grove', cap2: 'Pickup at the kiosk', cap3: 'The olive harvest',
+      alt1: 'Two men standing between olive trees in the Kotronaki grove, looking out over green hills towards the sea',
+      alt2: 'The wooden pickup kiosk with the Kotronaki sign next to a honey sign',
+      alt3: 'A man feeding olive branches into a green harvesting machine between the olive trees',
+      pickup: 'Pickup', direction: 'Direction', newTab: 'opens in a new tab',
+      variety: 'Koroneiki olives | Extra virgin | Cold extracted',
+      producer: 'Produced and bottled by: The Antoniou Family · Sidirokastro, 23200, Greece',
+      origin: 'Product of Messinia',
+      waText: 'Hello, I have a question about the Kotronaki olive oil.'
+    }
+  };
+  var LANGS = ['nl', 'de', 'en'];
+  var KEY = 'kotronaki-lang';
+
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+
+  function initial() {
+    var q = /[?&]lang=(nl|de|en)\b/.exec(location.search);
+    if (q) return q[1];
+    try { var saved = localStorage.getItem(KEY); if (LANGS.indexOf(saved) > -1) return saved; } catch (e) { /* no storage */ }
+    return 'nl';
+  }
+
+  function apply(lang) {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    var d = document.querySelector('meta[name="description"]');
+    if (d) d.setAttribute('content', t.desc);
+    each('[data-i18n]', function (el) { el.textContent = t[el.getAttribute('data-i18n')]; });
+    each('[data-i18n-alt]', function (el) { el.alt = t[el.getAttribute('data-i18n-alt')]; });
+    each('[data-i18n-aria]', function (el) { el.setAttribute('aria-label', t[el.getAttribute('data-i18n-aria')]); });
+    each('[data-i18n-caption]', function (el) { el.setAttribute('data-caption', t[el.getAttribute('data-i18n-caption')]); });
+    var wa = document.getElementById('whatsapp');
+    if (wa) wa.href = wa.getAttribute('data-wa') + '?text=' + encodeURIComponent(t.waText);
+    each('.langs button', function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.dispatchEvent(new CustomEvent('langchange', { detail: t }));
+  }
+
+  each('.langs button', function (b) {
+    b.addEventListener('click', function () {
+      var lang = b.getAttribute('data-lang');
+      apply(lang);
+      try { localStorage.setItem(KEY, lang); } catch (e) { /* choice not kept */ }
+    });
+  });
+  window.kotronakiText = function () { return T[document.documentElement.lang] || T.nl; };
+
+  // ---- photo carousel ----
   var root = document.getElementById('carousel');
-  if (!root) return;
+  if (root) initCarousel(root);
+  apply(initial());
+
+  function initCarousel(root) {
   var track = root.querySelector('.slides');
   var slides = track.children;
   var caption = root.querySelector('figcaption');
@@ -16,7 +119,7 @@
   for (var i = 0; i < count; i++) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + count);
+    b.setAttribute('aria-label', window.kotronakiText().photoOf.replace('{n}', i + 1).replace('{m}', count));
     b.addEventListener('click', go.bind(null, i, true));
     dots.appendChild(b);
   }
@@ -49,7 +152,7 @@
     if (reduce || timer) return;
     timer = setInterval(function () {
       if (!paused && !document.hidden) go((current + 1) % count, false);
-    }, 9000);
+    }, 12000);
   }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
 
@@ -64,6 +167,14 @@
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(Math.max(current - 1, 0), true); }
   });
 
+  document.addEventListener('langchange', function () {
+    Array.prototype.forEach.call(dots.children, function (d, n) {
+      d.setAttribute('aria-label', window.kotronakiText().photoOf.replace('{n}', n + 1).replace('{m}', count));
+    });
+    show(current);
+  });
+
   show(0);
   start();
+  }
 })();

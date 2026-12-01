@@ -6,14 +6,15 @@ Static files served with GitHub Pages: no framework, no build step, no cookies, 
 
 ## Structure
 
-* `index.html`: the whole page (English, with the Greek and Dutch lines of the folder)
+* `index.html`: the whole page. The Dutch text in it is the default and the fallback without JavaScript
+* `script.js`: language switch (NL default, DE, EN; choice kept in `localStorage`, or `?lang=de` in the address) with all texts in the three languages, and the photo carousel (12 seconds per photo)
 * `style.css`: all styling. Sizes use container units (`cqw`), so the card scales like the printed folder; below 760 px width it stacks into one column
 * `assets/img/`: tree and olive branches cut out of the folder (transparent WebP), the gold fleur, and `og.jpg` for link previews
 * `assets/photos/`: the grove photo that replaces the QR code
 * `assets/fonts/`: self-hosted Crimson Text, plus EB Garamond for Greek letters (SIL Open Font License)
 * `favicon.svg`, `apple-touch-icon.png`
 
-No JavaScript, no cookies, no external requests.
+No cookies and no external requests.
 
 ## Local preview
 
@@ -25,7 +26,7 @@ Then open http://localhost:8765/
 
 ## Changing texts and links
 
-Everything is in `index.html`: prices (`.price`), the Greek line, the footer lines, the Direction link (Google Maps share link) and the WhatsApp link (`wa.me/32480644891` with a prefilled message).
+Texts are in `script.js` (object `T`, one block per language) and, for Dutch, also in `index.html` (look for `data-i18n`). Everything else is in `index.html`: prices (`.price`), the Greek line, the footer lines, the Direction link (Google Maps share link) and the WhatsApp link (`wa.me/32480644891` with a prefilled message).
 
 ## Replacing the photo
 
