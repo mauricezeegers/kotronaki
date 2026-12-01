@@ -18,8 +18,8 @@
       alt3: 'Een man voert olijftakken in een groene oogstmachine tussen de olijfbomen',
       pickup: 'Afhalen', direction: 'Route', newTab: 'opent in een nieuw tabblad',
       variety: 'Koroneiki olijven | Extra vergine | Koud geëxtraheerd',
-      producer: 'Geproduceerd en gebotteld door: Familie Antoniou · Sidirokastro, 23200, Griekenland',
-      origin: 'Product van Messinia',
+      producer: 'Geproduceerd en gebotteld door: Familie Antoniou · Sidirokastro, 23200, Messinia',
+      origin: 'Product van Griekenland',
       waText: 'Hallo, ik heb een vraag over de Kotronaki-olijfolie.'
     },
     de: {
@@ -38,8 +38,8 @@
       alt3: 'Ein Mann steckt Olivenzweige in eine grüne Erntemaschine zwischen den Olivenbäumen',
       pickup: 'Abholung', direction: 'Route', newTab: 'öffnet in einem neuen Tab',
       variety: 'Koroneiki-Oliven | Nativ extra | Kalt extrahiert',
-      producer: 'Hergestellt und abgefüllt von: Familie Antoniou · Sidirokastro, 23200, Griechenland',
-      origin: 'Produkt aus Messinia',
+      producer: 'Hergestellt und abgefüllt von: Familie Antoniou · Sidirokastro, 23200, Messinia',
+      origin: 'Produkt aus Griechenland',
       waText: 'Hallo, ich habe eine Frage zum Kotronaki-Olivenöl.'
     },
     en: {
@@ -58,8 +58,8 @@
       alt3: 'A man feeding olive branches into a green harvesting machine between the olive trees',
       pickup: 'Pickup', direction: 'Direction', newTab: 'opens in a new tab',
       variety: 'Koroneiki olives | Extra virgin | Cold extracted',
-      producer: 'Produced and bottled by: The Antoniou Family · Sidirokastro, 23200, Greece',
-      origin: 'Product of Messinia',
+      producer: 'Produced and bottled by: The Antoniou Family · Sidirokastro, 23200, Messinia',
+      origin: 'Product of Greece',
       waText: 'Hello, I have a question about the Kotronaki olive oil.'
     }
   };
