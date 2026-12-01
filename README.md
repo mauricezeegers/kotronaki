@@ -6,18 +6,16 @@ Static files served with GitHub Pages: no framework, no build step, no cookies, 
 
 ## Structure
 
-* `index.html`: the page. The Dutch text in it is the fallback without JavaScript and what link previews read.
-* `translations.json`: all texts in Dutch, German, English and Greek
-* `script.js`: language choice (saved choice, else browser language, else English; stored in `localStorage`)
-* `style.css`: all styling, colours at the top
-* `assets/photos/`: photos as WebP
-* `assets/img/`: artwork cut from the label, and `og.jpg` for link previews
-* `assets/fonts/`: self-hosted Crimson Text, plus EB Garamond for Greek letters (both under the SIL Open Font License)
+* `index.html`: the whole page (English, with the Greek and Dutch lines of the folder)
+* `style.css`: all styling. Sizes use container units (`cqw`), so the card scales like the printed folder; below 760 px width it stacks into one column
+* `assets/img/`: tree and olive branches cut out of the folder (transparent WebP), the gold fleur, and `og.jpg` for link previews
+* `assets/photos/`: the grove photo that replaces the QR code
+* `assets/fonts/`: self-hosted Crimson Text, plus EB Garamond for Greek letters (SIL Open Font License)
 * `favicon.svg`, `apple-touch-icon.png`
 
-## Local preview
+No JavaScript, no cookies, no external requests.
 
-The translations are loaded with `fetch`, so use a local server instead of opening the file:
+## Local preview
 
 ```
 python3 -m http.server 8765
@@ -25,28 +23,13 @@ python3 -m http.server 8765
 
 Then open http://localhost:8765/
 
-## Changing texts
+## Changing texts and links
 
-Edit `translations.json`. Use the same key in all four languages. If you change a Dutch text, change the matching text in `index.html` as well (look for `data-i18n="key"`). The title and description for link previews are in the `og:` tags in `index.html`. Prices, the footer address, the lot number, the Maps link and the WhatsApp number are in `index.html` (the number twice: `href` and `data-wa`). The best before date is also in `index.html`.
+Everything is in `index.html`: prices (`.price`), the Greek line, the footer lines, the Direction link (Google Maps share link) and the WhatsApp link (`wa.me/32480644891` with a prefilled message).
 
-The Greek texts still need a check by the Greek family.
+## Replacing the photo
 
-## Replacing photos
-
-Keep the original photos outside this repo. Export WebP files under the same names with `cwebp` (`brew install webp`). `cwebp` leaves out camera metadata such as GPS location. Do not commit original photos.
-
-| Place | Files | Widths |
-|---|---|---|
-| Top: bottles | `flessen-600.webp`, `flessen-940.webp` | 600, 940 |
-| Story: olive grove | `gaard-600.webp`, `gaard-1200.webp` | 600, 1200 |
-| Why this oil: harvest | `oogst-600.webp`, `oogst-900.webp`, `oogst-1125.webp` | 600, 900, 1125 |
-
-```
-cwebp -q 72 -resize 940 0 photo.jpg -o assets/photos/flessen-940.webp
-cwebp -q 72 -resize 600 0 photo.jpg -o assets/photos/flessen-600.webp
-```
-
-If the shape of a photo changes, update `width` and `height` of its `<img>` in `index.html`, and its alt text (`alt...` keys in `translations.json`).
+Export two WebP files, 700 and 1100 px wide, as `assets/photos/grove-700.webp` and `grove-1100.webp`. Keep the originals outside the repo; re-saving as WebP drops camera metadata such as GPS.
 
 ## Deploy
 
