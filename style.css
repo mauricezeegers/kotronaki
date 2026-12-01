@@ -10,15 +10,14 @@
   --gold:#9a6a08;         /* frame and rules */
   --gold-deep:#865400;
   --paper:#fcebbd;
-  --page:#f7d78e;
+  --page:#fff;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
   padding:clamp(8px,2.2vw,28px);
-  background:url(assets/img/parchment.jpg) 0 0/540px,radial-gradient(ellipse at 50% 35%,#ffe4a2 0%,#ffd88c 100%);
-  background-blend-mode:multiply;
+  background:#fff;
   color:var(--ink);
   font:400 18px/1.5 'EB Garamond',Georgia,serif;
   overflow-wrap:break-word;
@@ -107,23 +106,20 @@ h1 span+span{margin-top:.1em}
 
 .pickup .actions{margin:0;max-width:none}
 .pickup h2{
-  font:600 clamp(16px,3.6cqw,22px)/1 'EB Garamond',Georgia,serif;
+  font:600 clamp(13px,2.9cqw,16px)/1 'EB Garamond',Georgia,serif;
   letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);
 }
-.actions{display:flex;gap:12px;justify-content:center}
+.actions{display:flex;gap:8px;justify-content:center}
 .btn{
-  flex:1 1 0;max-width:220px;
-  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
-  min-height:48px;padding:.45em 1em;
-  color:#fdecc0;background:var(--ink);
-  border:2px solid var(--gold);border-radius:10px;
-  font:600 clamp(17px,3.6cqw,21px)/1.2 'EB Garamond',Georgia,serif;text-decoration:none;
-  box-shadow:0 2px 0 rgba(134,84,0,.5);
-  transition:background .15s,transform .15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:.4em;
+  min-height:40px;padding:.25em .9em;
+  color:var(--ink);background:transparent;
+  border:1px solid var(--gold);border-radius:8px;
+  font:500 clamp(14px,3.1cqw,17px)/1.2 'EB Garamond',Georgia,serif;text-decoration:none;
+  transition:background .15s;
 }
-.btn svg{width:1.15em;height:1.15em;fill:currentColor;flex:none}
-.btn:hover{background:#38501c}
-.btn:active{transform:translateY(1px)}
+.btn svg{width:1em;height:1em;fill:var(--gold-deep);flex:none}
+.btn:hover{background:rgba(154,106,8,.14)}
 :focus-visible{outline:3px solid var(--gold-deep);outline-offset:3px}
 
 /* ---- colophon ---- */
@@ -157,8 +153,8 @@ h1 span+span{margin-top:.1em}
   .photo .fl.bottom{bottom:-1.7cqw}
   .greek{margin-top:.2cqw;font-size:3.5cqw}
   .pickup{gap:2cqw;margin-bottom:.9cqw}
-  .pickup h2{font-size:1.9cqw}
-  .btn{font-size:1.9cqw;min-height:0;padding:.5em 1.2em;max-width:none;flex:none}
+  .pickup h2{font-size:1.45cqw}
+  .btn{font-size:1.5cqw;min-height:0;padding:.3em 1em}
   .colophon{margin-top:1.2cqw;font-size:1.9cqw;padding:0 14cqw}
   .colophon .rule{margin:1.1cqw auto;max-width:none}
   .colophon .rule img{width:3.4cqw}
