@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/crimson-text-latin-400i.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/crimson-text-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond-latin-n.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond-latin-i.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/img/branch-tl.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -28,8 +28,8 @@
   <div class="folder">
   <main class="sheet">
     <img class="branch tl" src="assets/img/branch-tl.webp" width="820" height="550" alt="">
-    <img class="branch bl" src="assets/img/branch-bl.webp" width="420" height="363" alt="" loading="lazy">
-    <img class="branch br" src="assets/img/branch-br.webp" width="420" height="358" alt="" loading="lazy">
+    <img class="branch bl" src="assets/img/branch-bl.webp" width="420" height="363" alt="">
+    <img class="branch br" src="assets/img/branch-br.webp" width="420" height="358" alt="">
 
     <header class="intro">
       <h1><span>Every olive grove has a story.</span> <span>Ours begins at Kotronaki, the little stone.</span></h1>
@@ -54,13 +54,24 @@
         <p class="unit">Refill</p>
       </div>
 
-      <figure class="photo">
+      <figure class="photo" id="carousel" aria-roledescription="carousel" aria-label="Photos">
         <div class="frame">
-          <img src="assets/photos/grove-700.webp" srcset="assets/photos/grove-700.webp 700w, assets/photos/grove-1100.webp 1100w" sizes="(min-width: 800px) 240px, 80vw" width="700" height="392" alt="Two men standing between olive trees in the Kotronaki grove, looking out over green hills towards the sea" loading="lazy">
+          <ul class="slides" tabindex="0" aria-label="Photos of Kotronaki">
+            <li data-caption="Kotronaki olijfboomgaard" lang="nl">
+              <img src="assets/photos/grove-700.webp" srcset="assets/photos/grove-700.webp 700w, assets/photos/grove-1100.webp 1100w" sizes="(min-width: 760px) 240px, 80vw" width="700" height="392" alt="Two men standing between olive trees in the Kotronaki grove, looking out over green hills towards the sea">
+            </li>
+            <li data-caption="Afhalen bij het kioskje" lang="nl">
+              <img src="assets/photos/kiosk-650.webp" sizes="(min-width: 760px) 240px, 80vw" width="650" height="910" alt="The wooden pickup kiosk with the Kotronaki sign next to a honey sign">
+            </li>
+            <li data-caption="De olijvenoogst" lang="nl">
+              <img src="assets/photos/harvest-600.webp" srcset="assets/photos/harvest-600.webp 600w, assets/photos/harvest-900.webp 900w" sizes="(min-width: 760px) 240px, 80vw" width="600" height="800" alt="A man feeding olive branches into a green harvesting machine between the olive trees">
+            </li>
+          </ul>
           <img class="fl top" src="assets/img/fleur.webp" width="130" height="90" alt="">
           <img class="fl bottom" src="assets/img/fleur.webp" width="130" height="90" alt="">
         </div>
         <figcaption lang="nl">Kotronaki olijfboomgaard</figcaption>
+        <div class="dots" role="group" aria-label="Choose a photo"></div>
       </figure>
     </section>
 
@@ -88,5 +99,6 @@
     </footer>
   </main>
   </div>
+  <script src="script.js" defer></script>
 </body>
 </html>

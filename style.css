@@ -78,8 +78,23 @@ h1 span+span{margin-top:.1em}
   -webkit-mask:linear-gradient(90deg,#000 calc(50% - 30px),transparent calc(50% - 30px) calc(50% + 30px),#000 calc(50% + 30px));
           mask:linear-gradient(90deg,#000 calc(50% - 30px),transparent calc(50% - 30px) calc(50% + 30px),#000 calc(50% + 30px));
 }
-.photo img{width:100%;aspect-ratio:4/3.3;object-fit:cover;object-position:60% 50%;border-radius:6px}
-.photo img.fl{position:absolute;left:50%;width:52px;height:auto;aspect-ratio:auto;object-fit:fill;border-radius:0;transform:translateX(-50%)}
+.slides{
+  display:flex;margin:0;padding:0;list-style:none;overflow-x:auto;
+  scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;
+}
+.slides::-webkit-scrollbar{display:none}
+.slides li{flex:0 0 100%;min-width:0;scroll-snap-align:center}
+.slides img{display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:60% 50%}
+.slides li:nth-child(2) img{object-position:50% 42%}
+.slides li:nth-child(3) img{object-position:40% 25%}
+.dots{display:flex;justify-content:center;gap:4px;margin-top:2px}
+.dots button{
+  width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;
+  display:grid;place-items:center;
+}
+.dots button::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold);background:transparent}
+.dots button[aria-current="true"]::before{background:var(--gold)}
+.photo .frame>img.fl{position:absolute;left:50%;width:52px;height:auto;aspect-ratio:auto;object-fit:fill;border-radius:0;transform:translateX(-50%)}
 .photo .fl.top{top:-23px}
 .photo .fl.bottom{bottom:-23px}
 .photo figcaption{margin-top:30px;font-style:italic;font-weight:500;font-size:clamp(16px,3.6cqw,22px);line-height:1.2}
@@ -146,9 +161,10 @@ h1 span+span{margin-top:.1em}
   .tree{grid-column:auto;margin:0}
   .photo{grid-column:auto;order:0;width:auto;margin:0}
   .photo .frame{padding:1.5cqw}
-  .photo figcaption{margin-top:2.6cqw;font-size:1.75cqw}
-  .photo img{aspect-ratio:5/6.1;border-radius:5px}
-  .photo img.fl{width:4cqw;aspect-ratio:auto}
+  .photo figcaption{margin-top:2.6cqw;font-size:1.55cqw}
+  .slides{border-radius:5px}
+  .slides img{aspect-ratio:5/6.1}
+  .photo .frame>img.fl{width:4cqw;aspect-ratio:auto}
   .photo .fl.top{top:-1.7cqw}
   .photo .fl.bottom{bottom:-1.7cqw}
   .greek{margin-top:.2cqw;font-size:3.5cqw}
