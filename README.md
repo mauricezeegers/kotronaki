@@ -2,7 +2,7 @@
 
 One-page website for Kotronaki extra virgin olive oil from the Antoniou family. Visitors read the story and pick up the oil at the Imkerij Hees kiosk. No online payment and no web shop.
 
-Static files served with GitHub Pages: no framework, no build step, no cookies, no tracking and no external requests. Current address: https://mauricezeegers.github.io/kotronaki/
+Static files served with GitHub Pages: no framework, no build step, no cookies, no tracking and no external requests. Address: https://kotronaki.be/ (also https://mauricezeegers.github.io/kotronaki/). kotronaki.gr redirects to kotronaki.be at the registrar (Theory 7).
 
 ## Structure
 
