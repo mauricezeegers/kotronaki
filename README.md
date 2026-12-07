@@ -10,7 +10,7 @@ Static files served with GitHub Pages: no framework, no build step, no cookies, 
 * `script.js`: language switch (NL default, DE, EN; choice kept in `localStorage`, or `?lang=de` in the address) with all texts in the three languages, and the photo carousel (12 seconds per photo)
 * `style.css`: all styling. Sizes use container units (`cqw`), so the card scales like the printed folder; below 760 px width it stacks into one column
 * `assets/img/`: tree and olive branches cut out of the folder (transparent WebP), the gold fleur, and `og.jpg` for link previews
-* `assets/photos/`: the grove photo that replaces the QR code
+* `assets/photos/`: the carousel photos (grove, bottle, kiosk, harvest)
 * `assets/fonts/`: self-hosted Crimson Text, plus EB Garamond for Greek letters (SIL Open Font License)
 * `favicon.svg`, `apple-touch-icon.png`
 

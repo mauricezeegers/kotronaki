@@ -104,8 +104,9 @@ h1 span+span{margin-top:.1em}
     url(assets/img/parchment.jpg) 0 0/300px;
 }
 .slides img{display:block;width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:60% 50%}
-.slides li:nth-child(2) img{object-position:50% 42%}
-.slides li:nth-child(3) img{object-position:40% 25%}
+.slides li:nth-child(2) img{object-position:50% 50%}
+.slides li:nth-child(3) img{object-position:50% 42%}
+.slides li:nth-child(4) img{object-position:40% 25%}
 .dots{display:flex;justify-content:center;gap:4px;margin-top:2px}
 .dots button{
   width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;
