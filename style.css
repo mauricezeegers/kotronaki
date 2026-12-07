@@ -161,6 +161,7 @@ h1 span+span{margin-top:.1em}
 .colophon .rule{margin:2.6cqw auto;max-width:92%}
 .colophon p{margin:.15em auto;max-width:26em;text-wrap:balance}
 .colophon .variety{font-size:1.04em}
+.colophon a{color:var(--gold-deep)}
 
 /* ---- wide screens: the layout of the printed folder ---- */
 @container folder (min-width:760px){
