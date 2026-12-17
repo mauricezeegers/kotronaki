@@ -3,7 +3,7 @@
   'use strict';
   // URL of the Google Apps Script web app (ends in /exec). See README, "Reservations".
   // While this is empty, the form and its button are only shown on localhost.
-  var ENDPOINT = '';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzYicFPOG9sNMfBoSBOfsHTRhsW_qYsDsXi7tj1OtsWhjVYK5QaYXY3tD88J8mPKngxcQ/exec';
   var PRICE_BOTTLE = 12, PRICE_REFILL = 10, MAX = 48;
 
   var section = document.getElementById('reserveren');

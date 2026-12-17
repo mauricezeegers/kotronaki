@@ -28,9 +28,11 @@ Then open http://localhost:8765/
 
 ## Reservations
 
-The form posts to a Google Apps Script web app, which writes to the sheet "Kotronaki klanten" (tabs Bestellingen and Klanten). While `ENDPOINT` in `order.js` is empty, the form and the "Reserveren" button are only shown on localhost, where sending ends in the error message with the WhatsApp link.
+The form posts to a Google Apps Script web app, which writes to the sheet "Kotronaki klanten" (tabs Bestellingen and Klanten). The web app URL is `ENDPOINT` at the top of `order.js`. If it is emptied, the form and the "Reserveren" button are only shown on localhost.
 
-Deploy once:
+A submission on localhost goes to the real web app and writes to the real sheet.
+
+Setting it up again from scratch:
 
 1. Open the sheet "Kotronaki klanten", then Extensions, Apps Script.
 2. Replace the contents of `Code.gs` with `apps-script/Code.gs` and save.
