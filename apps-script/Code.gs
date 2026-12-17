@@ -6,12 +6,6 @@
 
 var SPREADSHEET_ID = '10pdZ1-EG3kHpur3VoH9KUguyNzMbXMhHY8MDN2eBJSM';
 
-// Round written in Bestellingen B. Fill in RONDE_VAST to force one, e.g. 'Kerst 2027'.
-var RONDE_VAST = '';
-// Months (1-12) that belong to the harvest round; all other months are "Kerst".
-// January and February get the year of the harvest, so January 2027 is "Oogst 2026".
-var OOGST_MAANDEN = [9, 10, 11, 12, 1, 2];
-
 // Notification of each reservation. Empty: the Google account that deployed the web app.
 var MELDING_AAN = '';
 
@@ -92,15 +86,6 @@ function validate(data) {
   return o;
 }
 
-function ronde(date) {
-  if (RONDE_VAST) return RONDE_VAST;
-  var tz = 'Europe/Brussels';
-  var maand = Number(Utilities.formatDate(date, tz, 'M'));
-  var jaar = Number(Utilities.formatDate(date, tz, 'yyyy'));
-  if (OOGST_MAANDEN.indexOf(maand) === -1) return 'Kerst ' + jaar;
-  return 'Oogst ' + (maand <= 2 ? jaar - 1 : jaar);
-}
-
 // First row after the last one with a value in the given column. getLastRow() is no use here:
 // the checkboxes and formulas run far below the data.
 function nextRow(sheet, column) {
@@ -152,8 +137,9 @@ function save(o) {
 
   var row = nextRow(orders, 3);
   ensureRows(orders, row + lines.length - 1);
+  // Column B (Ronde) stays empty.
   orders.getRange(row, 1, lines.length, 5).setValues(lines.map(function (line) {
-    return [now, ronde(now), asText(klant.naam), line[0], line[1]];
+    return [now, '', asText(klant.naam), line[0], line[1]];
   }));
   orders.getRange(row, 8, lines.length, 4).setValues(lines.map(function () {
     return [false, '', '', note.trim()];
@@ -177,7 +163,6 @@ function notify(o, saved) {
         'Navullingen: ' + o.navullingen,
         'Afhalen: ' + o.plek,
         'Opmerking: ' + (o.opmerking || '-'),
-        'Uitnodigen oogst en kerst: ' + (o.toestemming ? 'ja' : 'nee'),
         '',
         saved.sheetUrl
       ].join('\n')

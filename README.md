@@ -43,7 +43,7 @@ Setting it up again from scratch:
 
 After a change to `Code.gs`: Deploy, Manage deployments, edit, Version "New version", Deploy. The URL stays the same. A "New deployment" would give a new URL.
 
-The round (`Oogst 2026`, `Kerst 2027`) and the maximum number per order are set at the top of `Code.gs`. Prices are in `index.html`, `script.js`, `order.js` and the tab Prijzen.
+The column Ronde in Bestellingen stays empty. The maximum number per order is set at the top of `Code.gs`. Prices are in `index.html`, `script.js`, `order.js` and the tab Prijzen.
 
 Each reservation also sends an e-mail to the account that deployed the web app (or to `MELDING_AAN` at the top of `Code.gs`). Google asks permission for this once.
 
