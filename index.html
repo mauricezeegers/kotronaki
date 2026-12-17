@@ -117,12 +117,16 @@
   </div>
   <dialog class="order" id="reserveren" aria-labelledby="order-title">
     <button type="button" class="close" id="order-close" data-i18n-aria="close" aria-label="Sluiten">×</button>
+    <div class="order-body">
+    <img class="sprig tl" src="assets/img/branch-tl.webp" width="820" height="550" alt="">
+    <img class="sprig bl" src="assets/img/branch-bl.webp" width="420" height="363" alt="">
+    <img class="sprig br" src="assets/img/branch-br.webp" width="420" height="358" alt="">
     <h2 id="order-title" data-i18n="orderTitle">Flessen reserveren</h2>
     <div class="rule" aria-hidden="true"><img src="assets/img/fleur.webp" width="130" height="90" alt=""></div>
     <p class="lead" data-i18n="orderLead">Je betaalt niet online, maar bij het afhalen.</p>
 
     <form id="order-form" novalidate>
-      <label class="field"><span data-i18n="fName">Naam (verplicht)</span>
+      <label class="field"><span data-i18n="fName">Naam</span>
         <input type="text" name="naam" autocomplete="name" maxlength="80" required>
       </label>
 
@@ -131,7 +135,7 @@
         <label class="field"><span data-i18n="fEmail">E-mail</span>
           <input type="email" name="email" autocomplete="email" maxlength="120">
         </label>
-        <label class="field"><span data-i18n="fPhone">Telefoon of WhatsApp</span>
+        <label class="field"><span data-i18n="fPhone">WhatsApp</span>
           <input type="tel" name="telefoon" autocomplete="tel" maxlength="30">
         </label>
       </fieldset>
@@ -159,13 +163,10 @@
         <textarea name="opmerking" rows="3" maxlength="500"></textarea>
       </label>
 
-      <label class="choice"><input type="checkbox" name="toestemming"> <span data-i18n="fConsent">Stuur mij een bericht bij de nieuwe oogst en rond kerst.</span></label>
-
       <div class="hp" aria-hidden="true">
         <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
 
-      <p class="privacy" data-i18n="fPrivacy">We gebruiken je gegevens voor deze reservering. Ze staan in een Google-spreadsheet van Imkerij Hees.</p>
       <p class="error" id="order-error" role="alert" hidden><span></span>
         <a id="order-wa" href="https://wa.me/32480644891" target="_blank" rel="noopener noreferrer" data-i18n="viaWhatsapp" hidden>Reserveer via WhatsApp</a>
       </p>
@@ -177,6 +178,8 @@
       <p data-i18n="doneText">Wij nemen contact met je op.</p>
       <p id="order-summary"></p>
       <button class="btn" type="button" id="order-again" data-i18n="again">Nog een reservering</button>
+    </div>
+    <button class="btn back" type="button" id="order-back" data-i18n="back">Terug naar de homepage</button>
     </div>
   </dialog>
   <script src="script.js" defer></script>

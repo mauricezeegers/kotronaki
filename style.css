@@ -201,7 +201,7 @@ h1 span+span{margin-top:.1em}
 }
 /* ---- reservation form: a popup ---- */
 .order{
-  width:min(640px,calc(100% - 16px));max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;
+  width:min(640px,calc(100% - 16px));max-height:calc(100dvh - 16px);overflow:hidden auto;overscroll-behavior:contain;
   padding:32px clamp(18px,6vw,60px);text-align:center;color:var(--ink);scrollbar-width:thin;scrollbar-color:var(--gold) transparent;
   border:3px solid var(--gold);border-radius:clamp(20px,4vw,34px);
   background:
@@ -212,7 +212,7 @@ h1 span+span{margin-top:.1em}
 }
 .order::backdrop{background:rgba(33,46,13,.55)}
 html:has(.order[open]){overflow:hidden}
-.order .close{position:sticky;top:-24px;float:right;margin:-24px calc(10px - clamp(18px,6vw,60px)) 0 0;z-index:1;border-radius:50%;background:#ffe3a2 !important;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--gold-deep);font:400 30px/1 'EB Garamond',Georgia,serif}
+.order .close{position:sticky;top:-24px;float:right;margin:-24px calc(10px - clamp(18px,6vw,60px)) -20px 0;z-index:1;border-radius:50%;background:#ffe3a2 !important;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--gold-deep);font:400 30px/1 'EB Garamond',Georgia,serif}
 [hidden]{display:none !important}
 .order h2{font:italic 400 clamp(27px,5vw,38px)/1.2 'EB Garamond',Georgia,serif}
 .order .rule{margin:14px auto;max-width:360px;gap:12px}
@@ -234,9 +234,15 @@ html:has(.order[open]){overflow:hidden}
 .total{margin-bottom:16px;font-size:1.3em;font-weight:700}
 .choice{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
 .choice input{width:18px;height:18px;margin:5px 0 0;flex:none;accent-color:var(--gold-deep)}
-.privacy{margin:14px 0;font-size:.9em}
 .error{margin:0 0 12px;font-weight:600;color:#8a1c0c}
 .error a{color:inherit}
+/* olive branches in the corners, as on the page; the wrapper keeps them at the ends of the scrolled content */
+.order-body{position:relative;padding:92px 0 84px}
+.sprig{position:absolute;pointer-events:none}
+.sprig.tl{top:-24px;left:calc(12px - clamp(18px,6vw,60px));width:min(48%,250px)}
+.sprig.bl{bottom:-22px;left:calc(12px - clamp(18px,6vw,60px));width:min(30%,150px)}
+.sprig.br{bottom:-22px;right:calc(12px - clamp(18px,6vw,60px));width:min(30%,150px)}
+.order .back{display:flex;margin:18px auto 0;cursor:pointer}
 .order .submit{display:flex;margin:0 auto;min-height:48px;padding:.4em 1.6em;font-size:19px;cursor:pointer;background:rgba(255,246,214,.6)}
 .order .done .btn{cursor:pointer;font-size:17px}
 .submit:disabled{opacity:.6;cursor:wait}

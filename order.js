@@ -51,7 +51,6 @@
       plek: el.plek.value,
       plekTekst: el.plek.value === 'anders' ? el.plekTekst.value.trim() : '',
       opmerking: el.opmerking.value.trim(),
-      toestemming: el.toestemming.checked,
       website: el.website.value
     };
   }
@@ -145,6 +144,10 @@
 
   // Close with the cross, Escape or a click next to the popup. Typed input is kept until it is sent.
   document.getElementById('order-close').addEventListener('click', function () { dialog.close(); });
+  document.getElementById('order-back').addEventListener('click', function () {
+    dialog.close();
+    window.scrollTo(0, 0);
+  });
   var downOutside = false;
   function outside(e) {
     var r = dialog.getBoundingClientRect();
