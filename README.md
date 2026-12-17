@@ -7,7 +7,7 @@ Static files served with GitHub Pages: no framework, no build step, no cookies a
 ## Structure
 
 * `index.html`: the whole page. The Dutch text in it is the default and the fallback without JavaScript
-* `script.js`: language switch (NL default, DE, EN, EL; choice kept in `localStorage`, or `?lang=de` in the address) with all texts in the four languages, and the photo carousel (12 seconds per photo)
+* `script.js`: language switch (NL default, DE, EN; choice kept in `localStorage`, or `?lang=de` in the address) with all texts in the three languages, and the photo carousel (12 seconds per photo)
 * `order.js`: the reservation form (total, checks, sending)
 * `apps-script/Code.gs`: the web app that writes reservations to the Google Sheet
 * `style.css`: all styling. Sizes use container units (`cqw`), so the card scales like the printed folder; below 760 px width it stacks into one column
@@ -61,11 +61,7 @@ GitHub Pages serves branch `main`, folder `/` (Settings, Pages, "Deploy from a b
 
 ## Custom domain
 
-Not registered or configured yet, so there is no `CNAME` file. The steps are the same for `kotronaki.be` and `kotronaki.gr`; replace `kotronaki.be` below with the chosen domain.
-
-1. Register the domain.
-2. Verify it on your GitHub account: account Settings, Pages, "Add a domain". Add the TXT record GitHub shows (host `_github-pages-challenge-mauricezeegers`) and leave it in place.
-3. At the DNS provider, remove default parking records (including wildcards), then add:
+The site is served at https://kotronaki.be/. The file `CNAME` holds that name; the DNS records at the registrar point to GitHub Pages:
 
 | Type | Host | Value |
 |---|---|---|
@@ -79,18 +75,7 @@ Not registered or configured yet, so there is no `CNAME` file. The steps are the
 | AAAA | @ | 2606:50c0:8003::153 |
 | CNAME | www | mauricezeegers.github.io. |
 
-Leave any MX, SPF and DMARC records as they are.
-
-4. In the repo: Settings, Pages, "Custom domain", enter `kotronaki.be`, Save. GitHub commits a file `CNAME` containing that one line. Run `git pull` afterwards.
-5. Replace the old address in `index.html` (canonical and Open Graph tags):
-
-```
-sed -i '' 's#https://mauricezeegers.github.io/kotronaki/#https://kotronaki.be/#g' index.html
-```
-
-6. Check DNS: `dig +short kotronaki.be A` and `dig +short www.kotronaki.be CNAME`.
-
-GitHub Pages serves one custom domain per site. Point a second domain to the first with the forwarding service of its registrar (choose one that supports forwarding over HTTPS).
+Check with `dig +short kotronaki.be A` and `dig +short www.kotronaki.be CNAME`. GitHub Pages serves one custom domain per site, so kotronaki.gr is forwarded to kotronaki.be by its registrar.
 
 ## HTTPS
 

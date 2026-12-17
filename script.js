@@ -4,7 +4,7 @@
   var T = {
     nl: {
       title: 'Kotronaki | Extra vergine olijfolie van onze familiegaard',
-      desc: 'Kotronaki: extra vergine, koud geëxtraheerde olijfolie uit de olijfgaard van familie Antoniou in Messinia. € 12 voor een fles van 500 ml, € 10 voor navullen. Afhalen bij Imkerij Hees van Maurice Zeegers of op een afgesproken plek.',
+      desc: 'Kotronaki: extra vergine, koud geëxtraheerde olijfolie uit de olijfgaard van familie Antoniou in Messinia. € 12 voor een fles van 500 ml, € 10 voor navullen. Alleen afhalen bij Imkerij Hees van Maurice Zeegers.',
       langLabel: 'Taal',
       h1a: 'Elke olijfgaard heeft een verhaal.',
       h1b: 'Het onze begint bij Kotronaki, het kleine steentje.',
@@ -28,17 +28,17 @@
       fPickup: 'Afhaalplek', fKiosk: 'Kiosk Hees', fOther: 'Anders', fWhere: 'Waar wil je afhalen?',
       fNote: 'Opmerking (optioneel)', fConsent: 'Stuur mij een bericht bij de nieuwe oogst en rond kerst.',
       fPrivacy: 'We gebruiken je gegevens voor deze reservering. Ze staan in een Google-spreadsheet van Imkerij Hees.',
-      send: 'Reservering versturen', newCustomer: 'Ben je een nieuwe klant? Dan neem ik zelf contact met je op.', sending: 'Bezig met versturen…',
+      send: 'Reservering versturen', sending: 'Bezig met versturen…',
       errName: 'Vul je naam in.', errContact: 'Vul een e-mailadres of telefoonnummer in.', errEmail: 'Controleer je e-mailadres.',
       errPhone: 'Controleer je telefoonnummer.', errAmount: 'Kies minstens één fles of navulling (hooguit 48 per soort).',
       errSend: 'Versturen is niet gelukt.', viaWhatsapp: 'Reserveer via WhatsApp',
-      doneTitle: 'Bedankt, je reservering is ontvangen.', doneText: 'Je betaalt bij het afhalen. Ben je een nieuwe klant? Dan neem ik zelf contact met je op.',
+      doneTitle: 'Bedankt voor de bestelling.', doneText: 'Wij nemen contact met je op.',
       again: 'Nog een reservering', sumBottles: 'Flessen', sumRefills: 'Navullingen',
       waOrder: 'Hallo, ik wil graag Kotronaki-olijfolie reserveren.'
     },
     de: {
       title: 'Kotronaki | Natives Olivenöl extra aus unserem Familienhain',
-      desc: 'Kotronaki: natives Olivenöl extra, kalt extrahiert, aus dem Olivenhain der Familie Antoniou in Messinia. 12 € für die 500-ml-Flasche, 10 € zum Nachfüllen. Abholung bei Imkerij Hees von Maurice Zeegers oder an einem vereinbarten Ort.',
+      desc: 'Kotronaki: natives Olivenöl extra, kalt extrahiert, aus dem Olivenhain der Familie Antoniou in Messinia. 12 € für die 500-ml-Flasche, 10 € zum Nachfüllen. Nur Abholung bei Imkerij Hees von Maurice Zeegers.',
       langLabel: 'Sprache',
       h1a: 'Jeder Olivenhain hat eine Geschichte.',
       h1b: 'Unsere beginnt bei Kotronaki, dem kleinen Stein.',
@@ -62,17 +62,17 @@
       fPickup: 'Abholort', fKiosk: 'Kiosk Hees', fOther: 'Anderer Ort', fWhere: 'Wo möchtest du abholen?',
       fNote: 'Anmerkung (optional)', fConsent: 'Schickt mir eine Nachricht zur neuen Ernte und vor Weihnachten.',
       fPrivacy: 'Wir verwenden deine Angaben für diese Reservierung. Sie werden in einer Google-Tabelle von Imkerij Hees gespeichert.',
-      send: 'Reservierung senden', newCustomer: 'Bist du neu bei uns? Dann melde ich mich persönlich bei dir.', sending: 'Wird gesendet…',
+      send: 'Reservierung senden', sending: 'Wird gesendet…',
       errName: 'Bitte gib deinen Namen ein.', errContact: 'Bitte gib eine E-Mail-Adresse oder Telefonnummer ein.', errEmail: 'Bitte prüfe deine E-Mail-Adresse.',
       errPhone: 'Bitte prüfe deine Telefonnummer.', errAmount: 'Wähle mindestens eine Flasche oder Nachfüllung (höchstens 48 je Art).',
       errSend: 'Das Senden hat nicht geklappt.', viaWhatsapp: 'Über WhatsApp reservieren',
-      doneTitle: 'Danke, deine Reservierung ist angekommen.', doneText: 'Bezahlt wird bei der Abholung. Bist du neu bei uns? Dann melde ich mich persönlich bei dir.',
+      doneTitle: 'Danke für deine Bestellung.', doneText: 'Wir melden uns bei dir.',
       again: 'Noch eine Reservierung', sumBottles: 'Flaschen', sumRefills: 'Nachfüllungen',
       waOrder: 'Hallo, ich möchte Kotronaki-Olivenöl reservieren.'
     },
     en: {
       title: 'Kotronaki | Extra virgin olive oil from our family grove',
-      desc: 'Kotronaki: extra virgin, cold extracted olive oil from the Antoniou family olive grove in Messinia. € 12 for a 500 ml bottle, € 10 for a refill. Pickup at Imkerij Hees of Maurice Zeegers or at an agreed place.',
+      desc: 'Kotronaki: extra virgin, cold extracted olive oil from the Antoniou family olive grove in Messinia. € 12 for a 500 ml bottle, € 10 for a refill. Pickup only at Imkerij Hees of Maurice Zeegers.',
       langLabel: 'Language',
       h1a: 'Every olive grove has a story.',
       h1b: 'Ours begins at Kotronaki, the little stone.',
@@ -96,56 +96,22 @@
       fPickup: 'Pickup place', fKiosk: 'Kiosk Hees', fOther: 'Other', fWhere: 'Where would you like to pick up?',
       fNote: 'Note (optional)', fConsent: 'Send me a message about the new harvest and before Christmas.',
       fPrivacy: 'We use your details for this reservation. They are kept in a Google spreadsheet of Imkerij Hees.',
-      send: 'Send reservation', newCustomer: 'New customer? Then I will contact you myself.', sending: 'Sending…',
+      send: 'Send reservation', sending: 'Sending…',
       errName: 'Please enter your name.', errContact: 'Please enter an email address or phone number.', errEmail: 'Please check your email address.',
       errPhone: 'Please check your phone number.', errAmount: 'Choose at least one bottle or refill (48 of each at most).',
       errSend: 'Sending did not work.', viaWhatsapp: 'Reserve via WhatsApp',
-      doneTitle: 'Thank you, we have received your reservation.', doneText: 'You pay when you pick up. New customer? Then I will contact you myself.',
+      doneTitle: 'Thank you for your order.', doneText: 'We will contact you.',
       again: 'Another reservation', sumBottles: 'Bottles', sumRefills: 'Refills',
       waOrder: 'Hello, I would like to reserve Kotronaki olive oil.'
-    },
-    el: {
-      title: 'Kotronaki | Εξαιρετικό παρθένο ελαιόλαδο από τον ελαιώνα της οικογένειάς μας',
-      desc: 'Kotronaki: εξαιρετικό παρθένο ελαιόλαδο ψυχρής εξαγωγής από τον ελαιώνα της οικογένειας Αντωνίου στη Μεσσηνία. 12 € το μπουκάλι των 500 ml, 10 € το ξαναγέμισμα. Παραλαβή από το Imkerij Hees του Maurice Zeegers ή από συμφωνημένο σημείο.',
-      langLabel: 'Γλώσσα',
-      h1a: 'Κάθε ελαιώνας έχει μια ιστορία.',
-      h1b: 'Η δική μας αρχίζει στο Κοτρωνάκι, το μικρό λιθάρι.',
-      story: 'Το Kotronaki πήρε το όνομά του από έναν από τους ελαιώνες της οικογένειάς μας στην Πελοπόννησο και καθρεφτίζει τη γη που αγαπάμε: βραχώδες ελληνικό χώμα, αιωνόβιες ελιές και μια οικογενειακή παράδοση ριζωμένη σε αυτόν τον ξεχωριστό τόπο.',
-      altTree: 'Σχέδιο με μια παλιά ελιά μπροστά σε ένα πέτρινο σπίτι, κυπαρίσσια και βουνά',
-      unitBottle: '500 ml', unitRefill: 'Γέμισμα',
-      carousel: 'Φωτογραφίες', slides: 'Φωτογραφίες του Kotronaki', dots: 'Επιλογή φωτογραφίας', photoOf: 'Φωτογραφία {n} από {m}',
-      cap1: 'Ο ελαιώνας Κοτρωνάκι', cap2: 'Παραλαβή από το περίπτερο', cap3: 'Η συγκομιδή της ελιάς', cap4: 'Το μπουκάλι μας, συγκομιδή 2026',
-      alt1: 'Δύο άντρες ανάμεσα στις ελιές του ελαιώνα Κοτρωνάκι, με θέα στους πράσινους λόφους ως τη θάλασσα',
-      alt2: 'Το ξύλινο περίπτερο παραλαβής με την πινακίδα Kotronaki δίπλα σε μια πινακίδα για μέλι',
-      alt3: 'Ένας άντρας βάζει κλαδιά ελιάς σε πράσινη μηχανή συγκομιδής ανάμεσα στα δέντρα',
-      alt4: 'Πήλινο μπουκάλι με μεταλλικό κούμπωμα και την ετικέτα Kotronaki extra virgin olive oil',
-      kiosk: 'Στο περίπτερο του', pickup: 'Παραλαβή', direction: 'Διαδρομή', newTab: 'ανοίγει σε νέα καρτέλα',
-      variety: 'Κορωνέικες ελιές | Εξαιρετικό παρθένο | Ψυχρή εξαγωγή',
-      producer: 'Παραγωγή και εμφιάλωση: Οικογένεια Αντωνίου · Σιδηρόκαστρο, 23200, Μεσσηνία',
-      origin: 'Προϊόν Ελλάδας',
-      waText: 'Γεια σας, έχω μια ερώτηση για το ελαιόλαδο Kotronaki.',
-      reserve: 'Κράτηση', orderTitle: 'Κράτηση μπουκαλιών', orderLead: 'Δεν πληρώνετε online, αλλά κατά την παραλαβή.',
-      fName: 'Όνομα (υποχρεωτικό)', fContact: 'Πώς θα σας βρούμε; Συμπληρώστε τουλάχιστον ένα.', fEmail: 'Email', fPhone: 'Τηλέφωνο ή WhatsApp',
-      fBottles: 'Μπουκάλια 500 ml (12 €)', fRefills: 'Ξαναγεμίσματα (10 €)', fTotal: 'Σύνολο',
-      fPickup: 'Σημείο παραλαβής', fKiosk: 'Περίπτερο στο Hees', fOther: 'Άλλο', fWhere: 'Από πού θέλετε να παραλάβετε;',
-      fNote: 'Σχόλιο (προαιρετικό)', fConsent: 'Στείλτε μου μήνυμα για τη νέα συγκομιδή και πριν από τα Χριστούγεννα.',
-      fPrivacy: 'Χρησιμοποιούμε τα στοιχεία σας για αυτή την κράτηση. Αποθηκεύονται σε υπολογιστικό φύλλο Google του Imkerij Hees.',
-      send: 'Αποστολή κράτησης', newCustomer: 'Είστε νέος πελάτης; Τότε θα επικοινωνήσω ο ίδιος μαζί σας.', sending: 'Αποστολή…',
-      errName: 'Γράψτε το όνομά σας.', errContact: 'Γράψτε email ή αριθμό τηλεφώνου.', errEmail: 'Ελέγξτε το email σας.',
-      errPhone: 'Ελέγξτε τον αριθμό τηλεφώνου.', errAmount: 'Διαλέξτε τουλάχιστον ένα μπουκάλι ή ξαναγέμισμα (έως 48 από το καθένα).',
-      errSend: 'Η αποστολή δεν έγινε.', viaWhatsapp: 'Κράτηση μέσω WhatsApp',
-      doneTitle: 'Ευχαριστούμε, λάβαμε την κράτησή σας.', doneText: 'Πληρώνετε κατά την παραλαβή. Είστε νέος πελάτης; Τότε θα επικοινωνήσω ο ίδιος μαζί σας.',
-      again: 'Νέα κράτηση', sumBottles: 'Μπουκάλια', sumRefills: 'Ξαναγεμίσματα',
-      waOrder: 'Γεια σας, θέλω να κάνω κράτηση για ελαιόλαδο Kotronaki.'
     }
   };
-  var LANGS = ['nl', 'de', 'en', 'el'];
+  var LANGS = ['nl', 'de', 'en'];
   var KEY = 'kotronaki-lang';
 
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 
   function initial() {
-    var q = /[?&]lang=(nl|de|en|el)\b/.exec(location.search);
+    var q = /[?&]lang=(nl|de|en)\b/.exec(location.search);
     if (q) return q[1];
     try { var saved = localStorage.getItem(KEY); if (LANGS.indexOf(saved) > -1) return saved; } catch (e) { /* no storage */ }
     return 'nl';
