@@ -6,14 +6,16 @@
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbzYicFPOG9sNMfBoSBOfsHTRhsW_qYsDsXi7tj1OtsWhjVYK5QaYXY3tD88J8mPKngxcQ/exec';
   var PRICE_BOTTLE = 12, PRICE_REFILL = 10, MAX = 48;
 
-  var section = document.getElementById('reserveren');
+  var dialog = document.getElementById('reserveren');
   var form = document.getElementById('order-form');
-  if (!section || !form) return;
+  if (!dialog || !form || !dialog.showModal) return;
   if (!ENDPOINT && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
 
-  section.hidden = false;
-  Array.prototype.forEach.call(document.querySelectorAll('[data-order-link]'), function (a) { a.hidden = false; });
-  if (location.hash === '#reserveren') section.scrollIntoView();
+  function open() { if (!dialog.open) dialog.showModal(); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-order-link]'), function (a) {
+    a.hidden = false;
+    a.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  });
 
   var el = form.elements;
   var total = document.getElementById('order-total');
@@ -128,15 +130,34 @@
     });
   });
 
-  document.getElementById('order-again').addEventListener('click', function () {
+  function startOver() {
     form.reset();
     sent = null;
     id = newId();
     done.hidden = true;
     form.hidden = false;
     render();
+  }
+  document.getElementById('order-again').addEventListener('click', function () {
+    startOver();
     el.naam.focus();
   });
+
+  // Close with the cross, Escape or a click next to the popup. Typed input is kept until it is sent.
+  document.getElementById('order-close').addEventListener('click', function () { dialog.close(); });
+  var downOutside = false;
+  function outside(e) {
+    var r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  }
+  dialog.addEventListener('mousedown', function (e) { downOutside = e.target === dialog && outside(e); });
+  dialog.addEventListener('click', function (e) { if (downOutside && e.target === dialog && outside(e)) dialog.close(); });
+  dialog.addEventListener('close', function () {
+    if (sent) startOver();
+    if (location.hash === '#reserveren') history.replaceState(null, '', location.pathname + location.search);
+  });
+  // kotronaki.be/#reserveren opens the form directly.
+  if (location.hash === '#reserveren') open();
   document.addEventListener('langchange', render);
   render();
 })();

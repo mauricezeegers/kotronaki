@@ -114,7 +114,9 @@
     </footer>
   </main>
 
-  <section class="order" id="reserveren" aria-labelledby="order-title" hidden>
+  </div>
+  <dialog class="order" id="reserveren" aria-labelledby="order-title">
+    <button type="button" class="close" id="order-close" data-i18n-aria="close" aria-label="Sluiten">×</button>
     <h2 id="order-title" data-i18n="orderTitle">Flessen reserveren</h2>
     <div class="rule" aria-hidden="true"><img src="assets/img/fleur.webp" width="130" height="90" alt=""></div>
     <p class="lead" data-i18n="orderLead">Je betaalt niet online, maar bij het afhalen.</p>
@@ -176,8 +178,7 @@
       <p id="order-summary"></p>
       <button class="btn" type="button" id="order-again" data-i18n="again">Nog een reservering</button>
     </div>
-  </section>
-  </div>
+  </dialog>
   <script src="script.js" defer></script>
   <script src="order.js" defer></script>
 </body>

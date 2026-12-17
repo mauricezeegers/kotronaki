@@ -8,7 +8,7 @@ Static files served with GitHub Pages: no framework, no build step, no cookies a
 
 * `index.html`: the whole page. The Dutch text in it is the default and the fallback without JavaScript
 * `script.js`: language switch (NL default, DE, EN; choice kept in `localStorage`, or `?lang=de` in the address) with all texts in the three languages, and the photo carousel (12 seconds per photo)
-* `order.js`: the reservation form (total, checks, sending)
+* `order.js`: the reservation popup (opens from the "Reserveren" button or `#reserveren`; total, checks, sending)
 * `apps-script/Code.gs`: the web app that writes reservations to the Google Sheet
 * `style.css`: all styling. Sizes use container units (`cqw`), so the card scales like the printed folder; below 760 px width it stacks into one column
 * `assets/img/`: tree and olive branches cut out of the folder (transparent WebP), the gold fleur, and `og.jpg` for link previews

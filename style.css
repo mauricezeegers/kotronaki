@@ -199,18 +199,22 @@ h1 span+span{margin-top:.1em}
   .colophon .rule img{width:3.4cqw}
   .colophon p{max-width:none}
 }
-/* ---- reservation form: a second card under the folder ---- */
+/* ---- reservation form: a popup ---- */
 .order{
-  margin-top:clamp(12px,2.2cqw,28px);padding:32px clamp(18px,6cqw,60px);text-align:center;
-  border:3px solid var(--gold);border-radius:clamp(20px,4cqw,34px);
+  width:min(640px,calc(100% - 16px));max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;
+  padding:32px clamp(18px,6vw,60px);text-align:center;color:var(--ink);scrollbar-width:thin;scrollbar-color:var(--gold) transparent;
+  border:3px solid var(--gold);border-radius:clamp(20px,4vw,34px);
   background:
     url(assets/img/parchment.jpg) 0 0/540px,
     radial-gradient(ellipse at 50% 42%,#ffeaaa 0%,#ffe3a2 55%,#ffd88e 85%,#f9cb76 100%);
   background-blend-mode:multiply;
-  box-shadow:0 0 0 1px rgba(176,128,15,.35),0 10px 30px rgba(90,60,0,.18);
+  box-shadow:0 10px 40px rgba(40,25,0,.35);
 }
+.order::backdrop{background:rgba(33,46,13,.55)}
+html:has(.order[open]){overflow:hidden}
+.order .close{position:sticky;top:-24px;float:right;margin:-24px calc(10px - clamp(18px,6vw,60px)) 0 0;z-index:1;border-radius:50%;background:#ffe3a2 !important;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--gold-deep);font:400 30px/1 'EB Garamond',Georgia,serif}
 [hidden]{display:none !important}
-.order h2{font:italic 400 clamp(27px,5cqw,38px)/1.2 'EB Garamond',Georgia,serif}
+.order h2{font:italic 400 clamp(27px,5vw,38px)/1.2 'EB Garamond',Georgia,serif}
 .order .rule{margin:14px auto;max-width:360px;gap:12px}
 .order .rule img{width:40px}
 .order form,.done{max-width:520px;margin:18px auto 0;text-align:left}
