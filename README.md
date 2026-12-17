@@ -13,7 +13,7 @@ Static files served with GitHub Pages: no framework, no build step, no cookies a
 * `style.css`: all styling. Sizes use container units (`cqw`), so the card scales like the printed folder; below 760 px width it stacks into one column
 * `assets/img/`: tree and olive branches cut out of the folder (transparent WebP), the gold fleur, and `og.jpg` for link previews
 * `assets/photos/`: the carousel photos (grove, bottle, kiosk, harvest)
-* `assets/fonts/`: self-hosted Crimson Text, plus EB Garamond for Greek letters (SIL Open Font License)
+* `assets/fonts/`: self-hosted EB Garamond, Latin and Greek (SIL Open Font License)
 * `favicon.svg`, `apple-touch-icon.png`
 
 No cookies. Nothing is sent anywhere until a visitor submits the form.
@@ -43,11 +43,11 @@ Setting it up again from scratch:
 
 After a change to `Code.gs`: Deploy, Manage deployments, edit, Version "New version", Deploy. The URL stays the same. A "New deployment" would give a new URL.
 
-The column Ronde in Bestellingen stays empty. The maximum number per order is set at the top of `Code.gs`. Prices are in `index.html`, `script.js`, `order.js` and the tab Prijzen.
+The maximum number per order is set at the top of `Code.gs`. The script writes by column position: if a column in Bestellingen or Klanten is added, moved or removed, update `Code.gs` and deploy a new version. Prices are in `index.html`, `script.js`, `order.js` and the tab Prijzen.
 
 Each reservation also sends an e-mail to the account that deployed the web app (or to `MELDING_AAN` at the top of `Code.gs`). Google asks permission for this once.
 
-The script matches customers by name. For a name already in Klanten it adds only the order; contact details and the invitation boxes of that customer are not changed.
+The script matches customers by name. For a name already in Klanten it adds only the order; contact details of that customer are not changed. The invitation boxes in Klanten are left to set by hand.
 
 ## Changing texts and links
 

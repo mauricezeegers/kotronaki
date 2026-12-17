@@ -1,7 +1,7 @@
 /**
  * Web app behind the reservation form on kotronaki.be.
  * Writes to the sheet "Kotronaki klanten", tabs "Bestellingen" and "Klanten".
- * Never writes Bestellingen F:G or Klanten J:K: those are formulas.
+ * Never writes Bestellingen E:F or Klanten J:K: those are formulas.
  */
 
 var SPREADSHEET_ID = '10pdZ1-EG3kHpur3VoH9KUguyNzMbXMhHY8MDN2eBJSM';
@@ -69,8 +69,7 @@ function validate(data) {
     flessen: amount(data.flessen),
     navullingen: amount(data.navullingen),
     plek: data.plek === 'anders' ? 'anders' : 'Kiosk Hees',
-    opmerking: clean(data.opmerking, 500),
-    toestemming: data.toestemming === true
+    opmerking: clean(data.opmerking, 500)
   };
   var plekTekst = clean(data.plekTekst, 120);
   if (o.plek === 'anders' && plekTekst) o.plek = 'anders (' + plekTekst + ')';
@@ -110,16 +109,14 @@ function customer(sheet, o) {
   }
   var row = rows + 2;
   ensureRows(sheet, row);
-  sheet.getRange(row, 1, 1, 9).setValues([[
+  sheet.getRange(row, 1, 1, 7).setValues([[
     asText(o.naam),
     'Overig',
     'Website',
     asText(o.email),
     o.telefoon ? "'" + o.telefoon : '',
     o.telefoon ? 'WhatsApp' : 'E-mail',
-    'Klant',
-    o.toestemming,
-    o.toestemming
+    'Klant'
   ]]);
   return { naam: o.naam, nieuw: true };
 }
@@ -135,13 +132,12 @@ function save(o) {
   if (o.flessen) lines.push([o.flessen, 'Fles']);
   if (o.navullingen) lines.push([o.navullingen, 'Navulling']);
 
-  var row = nextRow(orders, 3);
+  var row = nextRow(orders, 2);
   ensureRows(orders, row + lines.length - 1);
-  // Column B (Ronde) stays empty.
-  orders.getRange(row, 1, lines.length, 5).setValues(lines.map(function (line) {
-    return [now, '', asText(klant.naam), line[0], line[1]];
+  orders.getRange(row, 1, lines.length, 4).setValues(lines.map(function (line) {
+    return [now, asText(klant.naam), line[0], line[1]];
   }));
-  orders.getRange(row, 8, lines.length, 4).setValues(lines.map(function () {
+  orders.getRange(row, 7, lines.length, 4).setValues(lines.map(function () {
     return [false, '', '', note.trim()];
   }));
   return { nieuw: klant.nieuw, sheetUrl: book.getUrl() };
