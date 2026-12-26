@@ -18,7 +18,7 @@
       alt2: 'Het houten afhaalkioskje met het Kotronaki-bord naast een honingbord',
       alt3: 'Een man voert olijftakken in een groene oogstmachine tussen de olijfbomen',
       alt4: 'Fles Kotronaki extra virgin olive oil op een gedekte tafel met hapjes',
-      kiosk: 'Bij het kioskje van', pickup: 'Thuis afhalen', direction: 'Route', newTab: 'opent in een nieuw tabblad',
+      kiosk: 'Bij het kioskje van', pickup: 'Afhalen aan huis', direction: 'Route', newTab: 'opent in een nieuw tabblad',
       variety: 'Koroneiki olijven | Extra vergine | Koud geëxtraheerd',
       producer: 'Geproduceerd en gebotteld door: Familie Antoniou · Sidirokastro, 23200, Messinia',
       origin: 'Product van Griekenland',
